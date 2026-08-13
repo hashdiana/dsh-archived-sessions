@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-archived-sessions
+      name: dsh-archived-sessions
+      config: {}
