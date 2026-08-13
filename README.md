@@ -1,9 +1,32 @@
+<div align="center">
+
 # dsh-archived-sessions
 
-A DSH plugin adding an **Archived sessions** page to the **Settings panel**: it
-lists every session in the registry-global archive set (normally hidden from
-the sidebar grouping surfaces and search), and clicking a row reopens that
-session and closes the settings panel.
+**An "Archived sessions" page in the DeepSeek Harness settings — reopen the sessions the sidebar hides.**
+
+[![GitHub stars](https://img.shields.io/github/stars/hashdiana/dsh-archived-sessions?style=flat-square&logo=github)](https://github.com/hashdiana/dsh-archived-sessions/stargazers)
+[![License: MIT](https://img.shields.io/github/license/hashdiana/dsh-archived-sessions?style=flat-square&color=4EAA25)](https://github.com/hashdiana/dsh-archived-sessions/blob/main/LICENSE)
+[![DSH Plugin](https://img.shields.io/badge/DSH%20Plugin-topic-3178C6?style=flat-square)](https://github.com/topics/dsh-plugin)
+
+🌐 [中文](README_CN.md) · English
+
+</div>
+
+A DSH plugin adding an **Archived sessions** page to the **Settings panel**: it lists every session in the registry-global archive set (normally hidden from the sidebar grouping surfaces and search), and clicking a row reopens that session and closes the settings panel.
+
+🎯 Archiving shouldn't be a one-way door — every archived session stays one click away.
+
+<details>
+<summary><b>Contents</b></summary>
+
+- [Why](#why)
+- [Install](#install)
+- [Develop](#develop)
+- [Architecture](#architecture)
+- [Verification matrix](#verification-matrix)
+- [License](#license)
+
+</details>
 
 ## Why
 
@@ -15,20 +38,21 @@ session can always be reopened from here.
 
 ## Install
 
-Git distribution is recommended (`lib/` build artifacts are committed):
+**From GitHub (recommended):**
 
 ```sh
-npx -p @deepseek-ai/dsh dsh plugin --profile <profile> add <path-or-git-url>
+npx -p @deepseek-ai/dsh dsh plugin --profile web add github:hashdiana/dsh-archived-sessions
 ```
 
-e.g. a local source directory:
+**From a local checkout:**
 
 ```sh
-npx -p @deepseek-ai/dsh dsh plugin --profile web add E:\ds\dsh-archived-sessions
+npx -p @deepseek-ai/dsh dsh plugin --profile web add <path-to-this-repo>
 ```
 
 Restart the target profile afterwards. The plugin is a pure client plugin: an
 empty host half plus a browser half registering one `settings.section` entry.
+(`lib/` build artifacts are committed, so Git installs never build.)
 
 ## Develop
 
@@ -62,7 +86,7 @@ pnpm test        # vitest run --pool=threads
 ## Verification matrix
 
 - `pnpm typecheck` / `pnpm build` / `pnpm test`
-- Fresh scratch profile: `dsh plugin --profile <scratch> add .` →
+- Fresh scratch profile: `dsh plugin --profile <scratch> add github:hashdiana/dsh-archived-sessions` →
   `dsh --profile <scratch> --dump-config` must show the `dsh-archived-sessions`
   layer
 - GUI: open Settings in a web profile → the nav shows **Archived sessions** →

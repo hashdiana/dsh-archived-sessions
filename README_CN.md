@@ -1,6 +1,32 @@
+<div align="center">
+
 # dsh-archived-sessions
 
+**在 DeepSeek Harness 设置面板中新增「已归档会话」页——重新打开侧边栏藏起来的会话。**
+
+[![GitHub stars](https://img.shields.io/github/stars/hashdiana/dsh-archived-sessions?style=flat-square&logo=github)](https://github.com/hashdiana/dsh-archived-sessions/stargazers)
+[![License: MIT](https://img.shields.io/github/license/hashdiana/dsh-archived-sessions?style=flat-square&color=4EAA25)](https://github.com/hashdiana/dsh-archived-sessions/blob/main/LICENSE)
+[![DSH Plugin](https://img.shields.io/badge/DSH%20Plugin-topic-3178C6?style=flat-square)](https://github.com/topics/dsh-plugin)
+
+🌐 中文 · [English](README.md)
+
+</div>
+
 DSH 插件：在**设置面板**中新增一个「已归档会话」分区页，列出所有已归档的会话（这些会话默认从侧边栏分组界面与搜索中隐藏），点击任意条目即可重新打开该会话并关闭设置面板。
+
+🎯 归档不应该是单行道——每个已归档会话都应保持在一次点击之内。
+
+<details>
+<summary><b>目录</b></summary>
+
+- [为什么需要它](#为什么需要它)
+- [安装](#安装)
+- [开发](#开发)
+- [架构](#架构)
+- [验证矩阵](#验证矩阵)
+- [License](#license)
+
+</details>
 
 ## 为什么需要它
 
@@ -8,19 +34,19 @@ DSH 0.1.0-rc.6 中会话归档是**单向**的：`workspace.archiveSession` 把�
 
 ## 安装
 
-推荐通过 Git 分发（`lib/` 构建产物已提交进仓库）：
+**从 GitHub 安装（推荐）：**
 
 ```sh
-npx -p @deepseek-ai/dsh dsh plugin --profile <profile> add <path-or-git-url>
+npx -p @deepseek-ai/dsh dsh plugin --profile web add github:hashdiana/dsh-archived-sessions
 ```
 
-例如本地源码目录：
+**从本地源码目录安装：**
 
 ```sh
-npx -p @deepseek-ai/dsh dsh plugin --profile web add E:\ds\dsh-archived-sessions
+npx -p @deepseek-ai/dsh dsh plugin --profile web add <仓库本地路径>
 ```
 
-安装后重启目标 profile（`dsh web --profile web` 等）。插件以纯 client 插件形态运行：host 半是空实现，浏览器半注册 `settings.section` 条目。
+安装后重启目标 profile（`dsh web --profile web` 等）。插件以纯 client 插件形态运行：host 半是空实现，浏览器半注册 `settings.section` 条目。（`lib/` 构建产物已提交进仓库，Git 安装不会触发 build。）
 
 ## 开发
 
@@ -44,7 +70,7 @@ pnpm test        # vitest run --pool=threads
 ## 验证矩阵
 
 - `pnpm typecheck` / `pnpm build` / `pnpm test`
-- 全新 scratch profile：`dsh plugin --profile <scratch> add .` → `dsh --profile <scratch> --dump-config` 应出现 `dsh-archived-sessions` 层
+- 全新 scratch profile：`dsh plugin --profile <scratch> add github:hashdiana/dsh-archived-sessions` → `dsh --profile <scratch> --dump-config` 应出现 `dsh-archived-sessions` 层
 - GUI：web profile 打开设置 → 左侧导航出现「已归档会话」→ 归档一个会话后条目出现在列表中 → 点击打开
 
 ## License
